@@ -30,13 +30,13 @@ LICENSE-CC-BY-4.0  CC BY 4.0 (thesis text, data, figures)
 
 | Script | Thesis output |
 |---|---|
-| `R/01_burrow_length.R` | §4.3 burrow length statistics and tests; Figures 29, 30 |
-| `R/02_descriptive_fate_predation.R` | Tables 3 and 4; year-only Poisson test (§4.2); Table 1 "Predation event" row (§4.5) |
-| `R/03_glm_reproductive_parameters.R` | Table 1 (fate, max offspring, fledged young, beta-binomial chick survival); §4.4.1–4.4.6 |
-| `R/04_nest_survival_logistic_exposure.R` | Tables 2, 5, 6 and 7 (logistic-exposure daily nest survival, cluster-robust SEs, nest bootstrap) |
-| `R/05_figures_models.R` | Figures 33–39 and 41 |
-| `R/06_figures_monitoring_schedule.R` | Figures 16, 17 |
-| `R/07_soil_texture.R` | Table 8; Figures 46, 47 |
+| `R/1_burrow_length.R` | §4.3 burrow length statistics and tests; Figures 29, 30 |
+| `R/2_descriptive_fate_predation.R` | Tables 3 and 4; year-only Poisson test (§4.2); Table 1 "Predation event" row (§4.5) |
+| `R/3_glm_reproductive_parameters.R` | Table 1 (fate, max offspring, fledged young, beta-binomial chick survival); §4.4.1–4.4.6 |
+| `R/4_nest_survival_logistic_exposure.R` | Tables 2, 5, 6 and 7 (logistic-exposure daily nest survival, cluster-robust SEs, nest bootstrap) |
+| `R/5_figures_models.R` | Figures 33–39 and 41 |
+| `R/6_figures_monitoring_schedule.R` | Figures 16, 17 |
+| `R/7_soil_texture.R` | Table 8; Figures 46, 47 |
 
 All scripts were re-run from a clean session with R 4.3.3, glmmTMB 1.1.8 and MASS 7.3-60, and they reproduce the values reported in the thesis. The bootstrap in script 04 uses a fixed seed (42). The maps (Figures 18–28, 31, 32, 42–45, 48) were made in QGIS from the `MAP_*.csv` files and from Sentinel-2 imagery.
 
@@ -57,7 +57,7 @@ All scripts were re-run from a clean session with R 4.3.3, glmmTMB 1.1.8 and MAS
 
 **`data/MA2024R.xlsx`** (sheet `Sheet1`) and **`data/MA2025V1.xlsx`** (sheet `Merops2025`) are the raw monitoring tables, with one row per burrow and one column per visit date and content (`egg number (dd.mm)`, `chick number (dd.mm)`, `corpse number (dd.mm)`). An empty cell means the burrow was not inspected that day. A text entry such as "SNAKE" or "Frog" means the burrow was inspected and another animal was found. The sheet `PREDATION` lists the burrows of the control plot. `MA2025V1.xlsx` also has a working copy, `Merops2025 (2)`, which the scripts do not use.
 
-**`data/MAP_*_OA.csv`** list the analysed burrows with their coordinates (WGS84). The `value` column holds the number of offspring at each check, or the burrow length in the `*_length_*` files. These files are the map layers imported into QGIS. Script 02 also uses the `*_length_*` files to select the analysed burrows.
+**`data/MAP_*_OA.csv`** list the analysed burrows with their coordinates (WGS84). The `value` column holds the number of offspring at each check, or the burrow length in the `*_length_*` files. These files are the map layers imported into QGIS. Script 2 also uses the `*_length_*` files to select the analysed burrows.
 
 **`data/MEROPS_2024_TOTAL_2.csv`, `data/TOTAL_2025_BKPKB.csv` and `data/SEPARATED_2025_BKPKB.xlsx`** are the raw GPS waypoints of all burrows in the colony for 2024 and 2025. They were exported from the Locus GPS app, so some fields are in Russian. They are the source of the burrow counts (1126 and 1072) and of the colony maps.
 
@@ -65,7 +65,7 @@ All scripts were re-run from a clean session with R 4.3.3, glmmTMB 1.1.8 and MAS
 
 ## Notes
 - Figures 1–8 and 10–13 of the thesis are third-party images (credited in the captions). They are included in `thesis/` only as part of the thesis document. Do not reuse them without permission from their authors.
-- Figure panels and maps inside the translated thesis keep their original Montenegrin labels. The regenerated figures in `figures/` use English labels. Set `LANG <- "me"` in scripts 05–07 to get the Montenegrin labels.
+- Figure panels and maps inside the translated thesis keep their original Montenegrin labels. The regenerated figures in `figures/` use English labels. Set `LANG <- "me"` in scripts 5–7 to get the Montenegrin labels.
 
 ## Citation and licence
 Please cite the thesis (above) when using these data, code or figures.
